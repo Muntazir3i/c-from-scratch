@@ -1,22 +1,12 @@
-#include <stdio.h>
+#include "../../include/my_strlen.h"
 
-
-int main(){
-
-    char name[] = "Mohammad";
-    int s = 0;
-    char *strPtr = name;
+size_t myStrlen(char *str){
+    size_t s = 0;
+    char *strPtr = str;
     char *endPtr;
-
     while(*(strPtr + s) != '\0'){
         s++;
     }
     endPtr = strPtr + s;
-
-    printf("%td\n", endPtr - strPtr);
-    
-    
-
-
-    return 0;
+    return (size_t)(endPtr - strPtr);
 }
