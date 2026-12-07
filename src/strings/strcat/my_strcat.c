@@ -1,12 +1,12 @@
-#include <stdio.h>
+#include "../../include/my_strcat.h"
 
-int main(){
-    char dest[30] = "Hello ";
-    char src[10] = "World";
 
+void my_strcat(char *dest, char *src){
+    
     int loopCount = 0;
 
     char *nullTermOfDest;
+    
 
     while (dest[loopCount] != '\0') {
         loopCount++;
@@ -20,10 +20,6 @@ int main(){
         loopCount++;
     }
     
-    printf("%s\n", dest);
-
-    
-
-
-    return 0;
 }
+
+
