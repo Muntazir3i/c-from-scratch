@@ -19,3 +19,50 @@
  *
  * This file contains the implementation of a singly linked list in C.
  */
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+
+typedef struct Node{
+    int data;
+    struct Node *next;
+}node_t;
+
+
+void initializeList(node_t **header){
+    *header = NULL;
+}
+
+node_t *createNode(int data){
+    node_t *node = malloc(sizeof(node_t));
+
+    if(node == NULL){
+        return NULL;
+    }
+
+    node->data = data;
+    node->next = NULL;
+
+    return  node;
+}
+
+
+
+int main(){
+
+    node_t *header;
+    initializeList(&header);
+    node_t *newNode = createNode(10);
+    if(newNode == NULL){
+        printf("Failed to allocate memory for node");
+        return 1;
+    }
+    header = newNode;
+    newNode = NULL;
+
+    printf("The value at node 1 = %d\n", header->data);
+    
+    return 0;
+}
