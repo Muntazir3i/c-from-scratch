@@ -21,6 +21,7 @@
  */
 
 
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -48,11 +49,24 @@ node_t *createNode(int data){
     return  node;
 }
 
+node_t *insertAtEnd(node_t *header, int data){
+    if(header->next != NULL){
+        return NULL;
+    }
+    node_t *node = malloc(sizeof(node_t));
+    node->data = data;
+    node->next = NULL;
+    header->next = node;
+
+    return node;
+}
+
 
 
 int main(){
 
     node_t *header;
+    
     initializeList(&header);
     node_t *newNode = createNode(10);
     if(newNode == NULL){
@@ -62,7 +76,14 @@ int main(){
     header = newNode;
     newNode = NULL;
 
+    node_t *endNode = insertAtEnd(header, 20);
+    if(endNode == NULL){
+        printf("Failed to allocate memory for end Node");
+        return 1;
+    }
+
     printf("The value at node 1 = %d\n", header->data);
+    printf("The value at node 2 = %d\n", header->next->data);
     
     return 0;
 }
